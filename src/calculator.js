@@ -3,10 +3,10 @@
  * Calculadora CLI
  *
  * Operações suportadas:
- *   add (+)       - Adição
- *   subtract (-)  - Subtração
- *   multiply (x)  - Multiplicação
- *   divide (/)    - Divisão (divisão por zero gera erro)
+ *   add (+)       - Adição (addition)
+ *   subtract (-)  - Subtração (subtraction)
+ *   multiply (x)  - Multiplicação (multiplication)
+ *   divide (/)    - Divisão (division; divisão por zero gera erro)
  *
  * Uso:
  *   node src/calculator.js add 2 3        # 5
@@ -15,18 +15,32 @@
  *   node src/calculator.js divide 10 2    # 5
  */
 
+// Adição
+function addition(a, b) {
+  return a + b;
+}
+
+// Subtração
+function subtraction(a, b) {
+  return a - b;
+}
+
+// Multiplicação
+function multiplication(a, b) {
+  return a * b;
+}
+
+// Divisão
+function division(a, b) {
+  if (b === 0) throw new Error('Divisão por zero não é permitida.');
+  return a / b;
+}
+
 const operations = {
-  // Adição
-  add: (a, b) => a + b,
-  // Subtração
-  subtract: (a, b) => a - b,
-  // Multiplicação
-  multiply: (a, b) => a * b,
-  // Divisão
-  divide: (a, b) => {
-    if (b === 0) throw new Error('Divisão por zero não é permitida.');
-    return a / b;
-  },
+  add: addition,
+  subtract: subtraction,
+  multiply: multiplication,
+  divide: division,
 };
 
 // Símbolos aceitos como apelidos das operações
@@ -57,4 +71,4 @@ function main(argv) {
 
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
-module.exports = { calculate };
+module.exports = { calculate, addition, subtraction, multiplication, division };
